@@ -1,0 +1,9 @@
+<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" width="14px">
+  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+  <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+  <g id="SVGRepo_iconCarrier">
+    <path d="M4.5 7V4a3.5 3.5 0 0 1 7 0v0h-1V4a2.5 2.5 0 0 0-5 0v3h-1z"></path>
+    <path d="M3 7h10l1 1v6l-1 1H3l-1-1V8l1-1zm10 7V8H3v6h10z"></path>
+  </g>
+</svg>
+

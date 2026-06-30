@@ -1,0 +1,34 @@
+/* font-family */
+$font-primary: Arial, Helvetica, sans-serif;
+$font-heading: 32px;
+$font-forDesc: 14px;
+$font-forCaption:12px;
+
+/* Colors */
+$color-primary-blue: rgb(17, 101, 245);
+$bgcolor-primary: rgba(240, 241, 243, 0.338);
+$bgcolor-ofEachFields: rgba(223, 227, 230, 0.374);
+$color-primary-green:green;
+$color-primary-black:black;
+$color-primary-white:white;
+$color-gray:gray;
+
+/* color scheme for badges types */
+$bgcolor-appBadge: rgba(185, 216, 247, 0.689);
+$textcolor-appBadge : rgb(4, 31, 117);
+$bgcolor-stackBadge : rgba(247, 189, 247, 0.728);
+$textcolor-stackBadge : rgb(171, 4, 171);
+$bgcolor-libBadge: rgba(196, 247, 196, 0.735);
+$textcolor-libBadge: rgb(4, 58, 12);
+
+
+/* Box Shadows */
+$box-shadow-primary: 0 4px 12px rgba(0,0,0,0.2); 
+$box-shadow-lg:  0 2px 4px rgba(0, 0, 0, 0.3);
+$box-shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+$box-shadow-notiBox: 0 4px 12px rgba(0,0,0,0.8);
+
+/* border-radius */
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-pill: 22px;
