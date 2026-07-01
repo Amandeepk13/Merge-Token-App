@@ -23,6 +23,9 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    dburl: process.env.DATABASE_URL,
+    dbname: process.env.DBNAME,
+    
     session: {
       password: process.env.NUXT_SESSION_PASSWORD || ''
     }

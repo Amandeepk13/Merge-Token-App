@@ -7,7 +7,7 @@
 /**
  * imports
  */
-import { dbOperations } from "../../libs/dynamo-service"
+import { dbOperations } from "../../libs/mongo-service";
 
 
 export default defineEventHandler(async(event) => {

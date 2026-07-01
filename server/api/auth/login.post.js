@@ -1,4 +1,3 @@
-import { dbOperations } from "../../libs/dynamo-service";
 
 /**
  * POST /api/auth/login
@@ -6,6 +5,12 @@ import { dbOperations } from "../../libs/dynamo-service";
  * Creates authenticated user session
  * 
  */
+
+/**
+ * imports
+ */
+import { dbOperations } from "../../libs/mongo-service";
+
 
 export default defineEventHandler( async (event) => {
 

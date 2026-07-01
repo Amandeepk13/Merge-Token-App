@@ -1,5 +1,5 @@
 /**
- * POST /api/merge
+ * POST /api/applications/merge
  * 
  * Repository Token Management
  * - acquire/release tokens, handle concurrent 
@@ -9,7 +9,7 @@
 /**
  * imports
  */
-import { dbOperations } from "../../libs/dynamo-service";
+import { dbOperations } from "../../libs/mongo-service";
 
 export default defineEventHandler(async (event) => {
 

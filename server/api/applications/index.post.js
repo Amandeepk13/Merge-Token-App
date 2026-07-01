@@ -9,7 +9,7 @@
  * imports
  */
 import { z, ZodError } from "zod";
-import { dbOperations } from "../../libs/dynamo-service";
+import { dbOperations } from "../../libs/mongo-service";
 
 /**
  * repository schema needed for validation
