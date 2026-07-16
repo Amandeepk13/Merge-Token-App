@@ -9,8 +9,8 @@
 /**
  * imports
  */
-import { Applications } from "../models/Application";
-import { Admin } from "../models/Admin";
+import { MergeTokenRepository } from "../models/MergeTokenRepository";
+
 
 
 /**
@@ -25,7 +25,9 @@ export const dbOperations = {
 
     try {
 
-      return await Applications.find();
+      return await MergeTokenRepository.find({
+        entityType: "repository"
+      });
 
     } catch (err){
       console.error("Error while fetching:", err)
@@ -41,7 +43,10 @@ export const dbOperations = {
 
    try{
 
-    return await Applications.findOne({name: { $regex: new RegExp(`^${name}$`, 'i') }});
+    return await MergeTokenRepository.findOne({
+      entityType: "repository",
+      name: { $regex: new RegExp(`^${name}$`, 'i') }
+    });
 
    } catch (err){
     console.error("Error while fetching repository:", err);
@@ -51,13 +56,16 @@ export const dbOperations = {
   },
 
   /**
-   * Creates a repository doc
+   * Creates a new repository doc
    */
   async createApplication(appData) {
 
     try{
-      const newApp = new Applications(appData);
-      return await newApp.save();
+      return await MergeTokenRepository.create({
+        entityType: "repository",
+        ...appData
+
+      });
 
     } catch(err){
        console.error("Error while creating: ", err)
@@ -75,6 +83,7 @@ export const dbOperations = {
        * selection criteria
        */
       let query = {
+        entityType: "repository",
         name : application.name
       };
       let updateData = {
@@ -114,7 +123,7 @@ export const dbOperations = {
   
       }
 
-      const updatedDoc = await Applications.findOneAndUpdate(
+      const updatedDoc = await MergeTokenRepository.findOneAndUpdate(
         
         query,
         { $set: updateData },
@@ -142,7 +151,10 @@ export const dbOperations = {
 
     try {
 
-      return await Admin.findOne({email}) 
+      return await MergeTokenRepository.findOne({
+        entityType: "admin",
+        email
+      }) 
 
     } catch(err){
       console.error("Error while finding admin: ", err)
