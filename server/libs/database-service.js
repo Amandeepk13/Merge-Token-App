@@ -9,32 +9,38 @@
 /**
  * imports
  */
+import { Repository } from "../domain/entities/Repository";
+import { RepositoryClass } from "../domain/abstraction/RepositoryClass";
 import { MergeTokenRepository } from "../models/MergeTokenRepository";
 
-
-
-/**
- * Database Operations
- */
-export const dbOperations = {
-
-  /**
-   * Fetch all repositories
-   */
-  async getAllApplications() {
-
+export class DatabaseService extends RepositoryClass {
+  
+  #mapToEntity(doc) {
+    if (!doc) return null;
+    return new Repository({
+      name: doc.name,
+      type: doc.type,
+      description: doc.description,
+      repositoryLink: doc.repositoryLink,
+      status: doc.status,
+      merged: doc.merged,
+      mergedBy: doc.mergedBy,
+      mergedByEmail: doc.mergedByEmail,
+      mergedAt: doc.mergedAt
+    });
+  }
+  async getAll() {
     try {
-
-      return await MergeTokenRepository.find({
+      const docs = await MergeTokenRepository.find({
         entityType: "repository"
       });
-
-    } catch (err){
-      console.error("Error while fetching:", err)
-      throw err
+      
+      return docs.map((doc) => this.#mapToEntity(doc));
+    } catch (err) {
+      console.error(err);
+      throw err;
     }
-
-  },
+  }
 
   /**
    * Retrieve repository by name
@@ -53,7 +59,7 @@ export const dbOperations = {
     throw err;
    }
       
-  },
+  }
 
   /**
    * Creates a new repository doc
@@ -71,7 +77,7 @@ export const dbOperations = {
        console.error("Error while creating: ", err)
        throw err
     }
-  },
+  }
 
   /**
    * Update Repository State
@@ -142,7 +148,7 @@ export const dbOperations = {
       console.error("Error while saving reposiotry: ", err)
       throw err
     }
-  },
+  }
 
   /**
    * Check Admin User
@@ -162,3 +168,4 @@ export const dbOperations = {
     }
   }
 };
+export const dbOperations = new DatabaseService();

@@ -8,13 +8,14 @@
  * imports
  */
 import { dbOperations } from "../../libs/database-service";
+import { GetAllRepositories } from "~~/server/Applications/use-cases/getAllRepositories";
 
-
+const getAllRepositoriesUseCase = new GetAllRepositories(dbOperations);
 export default defineEventHandler(async(event) => {
 
   
   try{
-    return await dbOperations.getAllApplications();
+    return await getAllRepositoriesUseCase.run();
 
     }
      catch(err){
